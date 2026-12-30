@@ -1,0 +1,257 @@
+     % kubectl apply -f nginx-service-clusterip.yml
+    service/nginx-service created
+     % kubectl get pods -l app=nginx
+    NAME                                READY   STATUS    RESTARTS   AGE
+    nginx-deployment-66465c6c5d-qtwpw   1/1     Running   0          61m
+    nginx-deployment-66465c6c5d-rp7h9   1/1     Running   0          61m
+     % kubectl get svc
+    NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+    kubernetes      ClusterIP   10.96.0.1      <none>        443/TCP   21h
+    nginx-service   ClusterIP   10.99.174.59   <none>        80/TCP    57s
+     % kubectl describe service nginx-service
+  Name:                     nginx-service
+  Namespace:                default
+  Labels:                   <none>
+  Annotations:              <none>
+  Selector:                 app=nginx
+  Type:                     ClusterIP
+  IP Family Policy:         SingleStack
+  IP Families:              IPv4
+  IP:                       10.99.174.59
+  IPs:                      10.99.174.59
+  Port:                     <unset>  80/TCP
+  TargetPort:               80/TCP
+  Endpoints:                10.1.0.40:80,10.1.0.41:80
+  Session Affinity:         None
+  Internal Traffic Policy:  Cluster
+  Events:                   <none>
+     % kubectl run curl-test --image=curlimages/curl -it --rm --restart=Never -- curl nginx-service
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>Welcome to nginx!</title>
+    <style>
+  html { color-scheme: light dark; }
+  body { width: 35em; margin: 0 auto;
+  font-family: Tahoma, Verdana, Arial, sans-serif; }
+    </style>
+    </head>
+    <body>
+    <h1>Welcome to nginx!</h1>
+    <p>If you see this page, the nginx web server is successfully installed and
+    working. Further configuration is required.</p>
+    
+    <p>For online documentation and support please refer to
+    <a href="http://nginx.org/">nginx.org</a>.<br/>
+    Commercial support is available at
+    <a href="http://nginx.com/">nginx.com</a>.</p>
+    
+    <p><em>Thank you for using nginx.</em></p>
+    </body>
+    </html>
+    pod "curl-test" deleted from default namespace
+    
+    
+     % kubectl apply -f nginx-service-clusterip.yml
+    service/nginx-service configured
+     % kubectl get pods
+    NAME                                READY   STATUS    RESTARTS   AGE
+    nginx-deployment-66465c6c5d-qtwpw   1/1     Running   0          67m
+    nginx-deployment-66465c6c5d-rp7h9   1/1     Running   0          67m
+    payout-78656b8564-kjh46             1/1     Running   0          61m
+     % kubectl get svc
+    NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+    kubernetes      ClusterIP   10.96.0.1      <none>        443/TCP   22h
+    nginx-service   ClusterIP   10.99.174.59   <none>        80/TCP    7m24s
+    % kubectl describe svc nginx-service
+  Name:                     nginx-service
+  Namespace:                default
+  Labels:                   <none>
+  Annotations:              <none>
+  Selector:                 app=ngnix
+  Type:                     ClusterIP
+  IP Family Policy:         SingleStack
+  IP Families:              IPv4
+  IP:                       10.99.174.59
+  IPs:                      10.99.174.59
+  Port:                     <unset>  80/TCP
+  TargetPort:               80/TCP
+  Endpoints:
+  Session Affinity:         None
+  Internal Traffic Policy:  Cluster
+  Events:                   <none>
+    
+     % kubectl apply -f nginx-service-clusterip.yml
+    service/nginx-service configured
+    % kubectl describe svc nginx-service
+  Name:                     nginx-service
+  Namespace:                default
+  Labels:                   <none>
+  Annotations:              <none>
+  Selector:                 app=nginx
+  Type:                     ClusterIP
+  IP Family Policy:         SingleStack
+  IP Families:              IPv4
+  IP:                       10.99.174.59
+  IPs:                      10.99.174.59
+  Port:                     <unset>  80/TCP
+  TargetPort:               80/TCP
+  Endpoints:                10.1.0.41:80,10.1.0.40:80
+  Session Affinity:         None
+  Internal Traffic Policy:  Cluster
+  Events:                   <none>
+     % kubectl describe pods
+  Name:             nginx-deployment-66465c6c5d-qtwpw
+  Namespace:        default
+  Priority:         0
+  Service Account:  default
+  Node:             docker-desktop/192.168.65.3
+  Start Time:       Wed, 30 Dec 2026 14:33:50 +0900
+  Labels:           app=nginx
+    pod-template-hash=66465c6c5d
+  Annotations:      <none>
+  Status:           Running
+  IP:               10.1.0.40
+  IPs:
+    IP:           10.1.0.40
+  Controlled By:  ReplicaSet/nginx-deployment-66465c6c5d
+  Containers:
+    nginx:
+      Container ID:   docker://1ff09ff3c04f995d4a036144b3dc89c0c9df655313ad79e9395b57078d8a56cb
+      Image:          nginx:1.25
+      Image ID:       docker-pullable://nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c
+      Port:           80/TCP
+      Host Port:      0/TCP
+      State:          Running
+        Started:      Wed, 30 Dec 2026 14:33:50 +0900
+      Ready:          True
+      Restart Count:  0
+      Limits:
+        cpu:     200m
+        memory:  128Mi
+      Requests:
+        cpu:        100m
+        memory:     64Mi
+      Environment:  <none>
+      Mounts:
+        /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-56tr8 (ro)
+  Conditions:
+    Type                        Status
+    PodReadyToStartContainers   True
+    Initialized                 True
+    Ready                       True
+    ContainersReady             True
+    PodScheduled                True
+  Volumes:
+    kube-api-access-56tr8:
+      Type:                    Projected (a volume that contains injected data from multiple sources)
+      TokenExpirationSeconds:  3607
+      ConfigMapName:           kube-root-ca.crt
+      Optional:                false
+      DownwardAPI:             true
+  QoS Class:                   Burstable
+  Node-Selectors:              <none>
+  Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+    node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+  Name:             nginx-deployment-66465c6c5d-rp7h9
+  Namespace:        default
+  Priority:         0
+  Service Account:  default
+  Node:             docker-desktop/192.168.65.3
+  Start Time:       Wed, 30 Dec 2026 14:33:50 +0900
+  Labels:           app=nginx
+    pod-template-hash=66465c6c5d
+  Annotations:      <none>
+  Status:           Running
+  IP:               10.1.0.41
+  IPs:
+    IP:           10.1.0.41
+  Controlled By:  ReplicaSet/nginx-deployment-66465c6c5d
+  Containers:
+    nginx:
+      Container ID:   docker://2fff3c5025e021e62768cd0188e508dad8ab0b4619933cf10af30f87b1332c88
+      Image:          nginx:1.25
+      Image ID:       docker-pullable://nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c
+      Port:           80/TCP
+      Host Port:      0/TCP
+      State:          Running
+        Started:      Wed, 30 Dec 2026 14:33:51 +0900
+      Ready:          True
+      Restart Count:  0
+      Limits:
+        cpu:     200m
+        memory:  128Mi
+      Requests:
+        cpu:        100m
+        memory:     64Mi
+      Environment:  <none>
+      Mounts:
+        /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-ds5v8 (ro)
+  Conditions:
+    Type                        Status
+    PodReadyToStartContainers   True
+    Initialized                 True
+    Ready                       True
+    ContainersReady             True
+    PodScheduled                True
+  Volumes:
+    kube-api-access-ds5v8:
+      Type:                    Projected (a volume that contains injected data from multiple sources)
+      TokenExpirationSeconds:  3607
+      ConfigMapName:           kube-root-ca.crt
+      Optional:                false
+      DownwardAPI:             true
+  QoS Class:                   Burstable
+  Node-Selectors:              <none>
+  Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+    node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+  Name:             payout-78656b8564-kjh46
+  Namespace:        default
+  Priority:         0
+  Service Account:  default
+  Node:             docker-desktop/192.168.65.3
+  Start Time:       Wed, 30 Dec 2026 14:39:54 +0900
+  Labels:           app=payout
+    pod-template-hash=78656b8564
+  Annotations:      <none>
+  Status:           Running
+  IP:               10.1.0.44
+  IPs:
+    IP:           10.1.0.44
+  Controlled By:  ReplicaSet/payout-78656b8564
+  Containers:
+    payout:
+      Container ID:   docker://87776158221f796ceaad82749554d5ebc6e01bc8883ed8c0d1d736548789d7ba
+      Image:          nginx:1.26
+      Image ID:       docker-pullable://nginx@sha256:41b194461e4bae16f9b25d68b0976ed4735b89ca625c89aad88e1c1c3b7e8860
+      Port:           80/TCP
+      Host Port:      0/TCP
+      State:          Running
+        Started:      Wed, 30 Dec 2026 14:39:55 +0900
+      Ready:          True
+      Restart Count:  0
+      Environment:    <none>
+      Mounts:
+        /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-r42bf (ro)
+  Conditions:
+    Type                        Status
+    PodReadyToStartContainers   True
+    Initialized                 True
+    Ready                       True
+    ContainersReady             True
+    PodScheduled                True
+  Volumes:
+    kube-api-access-r42bf:
+      Type:                    Projected (a volume that contains injected data from multiple sources)
+      TokenExpirationSeconds:  3607
+      ConfigMapName:           kube-root-ca.crt
+      Optional:                false
+      DownwardAPI:             true
+  QoS Class:                   BestEffort
+  Node-Selectors:              <none>
+  Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+    node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
