@@ -1,0 +1,121 @@
+PS C:\Users\hmk35\k8s-exam> kubectl apply -f nginx-deployment.yaml
+deployment.apps/nginx-deployment configured
+PS C:\Users\hmk35\k8s-exam> kubectl set image deployment/nginx-deployment nginx=ngin
+x:1.26
+deployment.apps/nginx-deployment image updated
+deployment "nginx-deployment" successfully rolled out
+PS C:\Users\hmk35\k8s-exam> kubectl get rs
+NAME                          DESIRED   CURRENT   READY   AGE
+nginx-deployment-66465c6c5d   0         0         0       88m
+nginx-deployment-7c65467fc9   3         3         3       4m50s
+PS C:\Users\hmk35\k8s-exam> kubectl rollout history deployment/nginx=deployment
+Error from server (NotFound): deployments.apps "nginx=deployment" not found
+PS C:\Users\hmk35\k8s-exam> kubectl rollout history deployment/nginx-deployment
+deployment.apps/nginx-deployment
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+PS C:\Users\hmk35\k8s-exam> kubectl rollout undo deployment/nginx-deployment
+Warning: resource deployments/nginx-deployment was previously managed with 'kubectl
+apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configur
+ation annotation, which may cause unexpected behavior on future 'kubectl apply' oper
+ations. Consider using 'kubectl apply' with your previous configuration file instead
+.
+deployment.apps/nginx-deployment rolled back
+PS C:\Users\hmk35\k8s-exam> kubectl describe deployment nginx-deployment
+Name:                   nginx-deployment
+Namespace:              default
+CreationTimestamp:      Wed, 30 Dec 2026 12:29:49 +0900
+Labels:                 app=nginx
+Annotations:            deployment.kubernetes.io/revision: 3
+Selector:               app=nginx
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailabl
+e
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=nginx
+  Containers:
+   nginx:
+    Image:      nginx:1.25
+    Port:       80/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:         100m
+      memory:      64Mi
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  nginx-deployment-7c65467fc9 (0/0 replicas created)
+NewReplicaSet:   nginx-deployment-66465c6c5d (3/3 replicas created)
+Events:
+  Type    Reason             Age                   From                   Message
+  ----    ------             ----                  ----                   -------
+  Normal  ScalingReplicaSet  14m (x2 over 108m)    deployment-controller  Scaled dow
+  Normal  ScalingReplicaSet  14m                   deployment-controller  Scaled up
+replica set nginx-deployment-7c65467fc9 from 1 to 2
+  Normal  ScalingReplicaSet  14m                   deployment-controller  Scaled dow
+n replica set nginx-deployment-66465c6c5d from 2 to 1
+  Normal  ScalingReplicaSet  14m                   deployment-controller  Scaled up
+n replica set nginx-deployment-66465c6c5d from 1 to 0
+  Normal  ScalingReplicaSet  8m10s                 deployment-controller  Scaled up
+replica set nginx-deployment-66465c6c5d from 0 to 1
+  Normal  ScalingReplicaSet  8m5s                  deployment-controller  Scaled dow
+n replica set nginx-deployment-7c65467fc9 from 3 to 2
+  Normal  ScalingReplicaSet  8m (x2 over 17m)      deployment-controller  Scaled up
+  Normal  ScalingReplicaSet  7m54s (x3 over 8m5s)  deployment-controller  (combined
+from similar events): Scaled down replica set nginx-deployment-7c65467fc9 from 1 to
+0
+PS C:\Users\hmk35\k8s-exam> kubectl set image deployment/nginx-deployment nginx=ngin
+deployment.apps/nginx-deployment image updated
+PS C:\Users\hmk35\k8s-exam> kubectl get pods
+NAME                                READY   STATUS             RESTARTS   AGE
+nginx-deployment-5b9c6ddbcf-hjrpk   0/1     InvalidImageName   0          13s
+nginx-deployment-66465c6c5d-jf8g8   1/1     Running            0          12m
+nginx-deployment-66465c6c5d-m8mb7   1/1     Running            0          11m
+PS C:\Users\hmk35\k8s-exam> kubectl rollout history deployment/nginx-deployment
+REVISION  CHANGE-CAUSE
+3         <none>
+4         <none>
+
+PS C:\Users\hmk35\k8s-exam> kubectl get rs
+NAME                          DESIRED   CURRENT   READY   AGE
+nginx-deployment-5b9c6ddbcf   1         1         0       37s
+nginx-deployment-7c65467fc9   0         0         0       19m
+PS C:\Users\hmk35\k8s-exam> kubectl get rs
+NAME                          DESIRED   CURRENT   READY   AGE
+nginx-deployment-5b9c6ddbcf   1         1         0       93s
+nginx-deployment-66465c6c5d   3         3         3       103m
+nginx-deployment-7c65467fc9   0         0         0       19m
+PS C:\Users\hmk35\k8s-exam> kubectl rollout unde
+error: unknown command "unde"
+See 'kubectl rollout -h' for help and examples
+PS C:\Users\hmk35\k8s-exam> kubectl rollout undo
+error: required resource not specified
+PS C:\Users\hmk35\k8s-exam> kubectl rollout undo
+error: required resource not specified
+PS C:\Users\hmk35\k8s-exam> kubectl rollout undo deployment/nginx-deployment
+Warning: resource deployments/nginx-deployment was previously managed with 'kubectl
+apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configur
+ation annotation, which may cause unexpected behavior on future 'kubectl apply' oper
+ations. Consider using 'kubectl apply' with your previous configuration file instead
+.
+deployment.apps/nginx-deployment rolled back
+PS C:\Users\hmk35\k8s-exam> kubectl get rs
+NAME                          DESIRED   CURRENT   READY   AGE
+nginx-deployment-5b9c6ddbcf   0         0         0       2m35s
+nginx-deployment-66465c6c5d   3         3         3       104m
+nginx-deployment-7c65467fc9   0         0         0       21m
+PS C:\Users\hmk35\k8s-exam>
