@@ -1,0 +1,218 @@
+  $ kubectl apply -f nginx-deployment.yaml
+    deployment.apps/nginx-deployment unchanged
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl set image deployment/nginx-deployment nginx=nginx:1.26
+    deployment.apps/nginx-deployment image updated
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl set image deployment/nginx-deployment nginx=nginx:1.25
+    deployment.apps/nginx-deployment image updated
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ ^H
+    
+    
+    
+    
+    
+    
+    ^C
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-66465c6c5d   2         2         2       99m
+    nginx-deployment-7c65467fc9   0         0         0       42s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl apply -f nginx-deployment.yaml
+    deployment.apps/nginx-deployment configured
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl set image deployment/nginx-deployment nginx=nginx:1.26
+    deployment.apps/nginx-deployment image updated
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-66465c6c5d   0         0         0       100m
+    nginx-deployment-7c65467fc9   3         3         3       91s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-66465c6c5d   0         0         0       100m
+    nginx-deployment-7c65467fc9   3         3         3       100s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl rollout history deployment/nginx-deployment
+    deployment.apps/nginx-deployment
+    REVISION  CHANGE-CAUSE
+    3         <none>
+    4         <none>
+    
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl rollout undo deployment/nginx-deployment
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    deployment.apps/nginx-deployment rolled back
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-66465c6c5d   3         3         3       101m
+    nginx-deployment-7c65467fc9   0         0         0       2m53s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl rollout undo deployment/nginx-deployment --to-revision=2
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+  error: unable to find specified revision 2 in history
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-66465c6c5d   3         3         3       102m
+    nginx-deployment-7c65467fc9   0         0         0       3m12s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl describe deployment nginx-deployment
+  Name:                   nginx-deployment
+  Namespace:              default
+  CreationTimestamp:      Wed, 30 Dec 2026 12:29:09 +0900
+  Labels:                 app=nginx
+  Annotations:            deployment.kubernetes.io/revision: 5
+  Selector:               app=nginx
+  Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+  StrategyType:           RollingUpdate
+  MinReadySeconds:        0
+  RollingUpdateStrategy:  25% max unavailable, 25% max surge
+  Pod Template:
+    Labels:  app=nginx
+    Containers:
+      nginx:
+        Image:      nginx:1.25
+        Port:       80/TCP
+        Host Port:  0/TCP
+        Limits:
+          cpu:     200m
+          memory:  128Mi
+        Requests:
+          cpu:         100m
+          memory:      64Mi
+        Environment:   <none>
+        Mounts:        <none>
+    Volumes:         <none>
+    Node-Selectors:  <none>
+    Tolerations:     <none>
+  Conditions:
+    Type           Status  Reason
+    ----           ------  ------
+    Available      True    MinimumReplicasAvailable
+    Progressing    True    NewReplicaSetAvailable
+  OldReplicaSets:  nginx-deployment-7c65467fc9 (0/0 replicas created)
+  NewReplicaSet:   nginx-deployment-66465c6c5d (3/3 replicas created)
+  Events:
+    Type    Reason             Age                   From                   Message
+    ----    ------             ----                  ----                   -------
+    Normal  ScalingReplicaSet  3m20s                 deployment-controller  Scaled down replica set nginx-deployment-66465c6c5d from 2 to 1
+    Normal  ScalingReplicaSet  3m3s                  deployment-controller  Scaled up replica set nginx-deployment-66465c6c5d from 0 to 1
+    Normal  ScalingReplicaSet  2m (x2 over 3m27s)    deployment-controller  Scaled up replica set nginx-deployment-7c65467fc9 from 0 to 1
+    Normal  ScalingReplicaSet  2m (x2 over 3m20s)    deployment-controller  Scaled up replica set nginx-deployment-7c65467fc9 from 1 to 2
+    Normal  ScalingReplicaSet  118s (x2 over 3m19s)  deployment-controller  Scaled down replica set nginx-deployment-66465c6c5d from 1 to 0
+    Normal  ScalingReplicaSet  43s (x2 over 3m3s)    deployment-controller  Scaled down replica set nginx-deployment-7c65467fc9 from 2 to 1
+    Normal  ScalingReplicaSet  43s (x2 over 3m3s)    deployment-controller  Scaled up replica set nginx-deployment-66465c6c5d from 1 to 2
+    Normal  ScalingReplicaSet  43s (x2 over 2m11s)   deployment-controller  Scaled up replica set nginx-deployment-66465c6c5d from 2 to 3
+    Normal  ScalingReplicaSet  43s (x5 over 2m)      deployment-controller  (combined from similar events): Scaled down replica set nginx-deployment-7c65467fc9 from 3 to 2
+    Normal  ScalingReplicaSet  42s (x2 over 3m2s)    deployment-controller  Scaled down replica set nginx-deployment-7c65467fc9 from 1 to 0
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl set image deployment/nginx-deployment nginx=nginx:9.99
+    deployment.apps/nginx-deployment image updated
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get pods
+    NAME                                READY   STATUS         RESTARTS   AGE
+    nginx-deployment-66465c6c5d-c2p75   1/1     Running        0          67s
+    nginx-deployment-66465c6c5d-gd29j   1/1     Running        0          67s
+    nginx-deployment-66465c6c5d-ltptj   1/1     Running        0          68s
+    nginx-deployment-8cd65744f-plj4d    0/1     ErrImagePull   0          8s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl describe pod nginx-deployment-8cd65744f-plj4d
+  Name:             nginx-deployment-8cd65744f-plj4d
+  Namespace:        default
+  Priority:         0
+  Service Account:  default
+  Node:             docker-desktop/192.168.65.3
+  Start Time:       Wed, 30 Dec 2026 14:11:43 +0900
+  Labels:           app=nginx
+    pod-template-hash=8cd65744f
+  Annotations:      <none>
+  Status:           Pending
+  IP:               10.1.0.40
+  IPs:
+    IP:           10.1.0.40
+  Controlled By:  ReplicaSet/nginx-deployment-8cd65744f
+  Containers:
+    nginx:
+      Container ID:
+      Image:          nginx:9.99
+      Image ID:
+      Port:           80/TCP
+      Host Port:      0/TCP
+      State:          Waiting
+        Reason:       ErrImagePull
+      Ready:          False
+      Restart Count:  0
+      Limits:
+        cpu:     200m
+        memory:  128Mi
+      Requests:
+        cpu:        100m
+        memory:     64Mi
+      Environment:  <none>
+      Mounts:
+        /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-5vqg6 (ro)
+  Conditions:
+    Type                        Status
+    PodReadyToStartContainers   True
+    Initialized                 True
+    Ready                       False
+    ContainersReady             False
+    PodScheduled                True
+  Volumes:
+    kube-api-access-5vqg6:
+      Type:                    Projected (a volume that contains injected data from multiple sources)
+      TokenExpirationSeconds:  3607
+      ConfigMapName:           kube-root-ca.crt
+      Optional:                false
+      DownwardAPI:             true
+  QoS Class:                   Burstable
+  Node-Selectors:              <none>
+  Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+    node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+  Events:
+    Type     Reason     Age                From               Message
+    ----     ------     ----               ----               -------
+    Normal   Scheduled  52s                default-scheduler  Successfully assigned default/nginx-deployment-8cd65744f-plj4d to docker-desktop
+    Normal   Pulling    15s (x3 over 52s)  kubelet            spec.containers{nginx}: Pulling image "nginx:9.99"
+    Warning  Failed     13s (x3 over 51s)  kubelet            spec.containers{nginx}: Failed to pull image "nginx:9.99": Error response from daemon: failed to resolve reference "docker.io/library/nginx:9.99": docker.io/library/nginx:9.99: not found
+    Warning  Failed     13s (x3 over 51s)  kubelet            spec.containers{nginx}: Error: ErrImagePull
+    Normal   BackOff    3s (x3 over 50s)   kubelet            spec.containers{nginx}: Back-off pulling image "nginx:9.99"
+    Warning  Failed     3s (x3 over 50s)   kubelet            spec.containers{nginx}: Error: ImagePullBackOff
+
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl rollout undo deployment/nginx-deployment
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    deployment.apps/nginx-deployment rolled back
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get pods
+    NAME                                READY   STATUS    RESTARTS   AGE
+    nginx-deployment-66465c6c5d-c2p75   1/1     Running   0          2m13s
+    nginx-deployment-66465c6c5d-gd29j   1/1     Running   0          2m13s
+    nginx-deployment-66465c6c5d-ltptj   1/1     Running   0          2m14s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $
