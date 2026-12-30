@@ -1,0 +1,51 @@
+$ kubectl apply -f nginx-deployment.yaml
+deployment.apps/nginx-deployment created
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl scale deployment nginx-deployment --replicas=5
+deployment.apps/nginx-deployment scaled
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl get pods -l app=nginx -w
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-66465c6c5d-4hlk9   1/1     Running   0          65s
+nginx-deployment-66465c6c5d-9vhkf   1/1     Running   0          65s
+nginx-deployment-66465c6c5d-dcdzg   1/1     Running   0          2m24s
+nginx-deployment-66465c6c5d-hnbsf   1/1     Running   0          2m24s
+nginx-deployment-66465c6c5d-w6hhp   1/1     Running   0          2m24s
+nginx-deployment-66465c6c5d-4hlk9   1/1     Running   0          67s
+nginx-deployment-66465c6c5d-9vhkf   1/1     Running   0          77s
+
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ ^C
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl scale deployment nginx-deployment --replicas=2
+deployment.apps/nginx-deployment scaled
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl apply -f nginx-deployment.yaml
+deployment.apps/nginx-deployment configured
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl get pods -l app=nginx
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-66465c6c5d-dcdzg   1/1     Running   0          5m11s
+nginx-deployment-66465c6c5d-hnbsf   1/1     Running   0          5m11s
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl delete pod nginx-deployment-66465c6c5d-dcdzg
+pod "nginx-deployment-66465c6c5d-dcdzg" deleted from default namespace
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ kubectl get pods -l app=nginx
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-66465c6c5d-hnbsf   1/1     Running   0          5m52s
+nginx-deployment-66465c6c5d-p46mr   1/1     Running   0          11s
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$ ^C
+
+test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+$
