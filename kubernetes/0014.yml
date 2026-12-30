@@ -1,0 +1,45 @@
+
+     ~ % kubectl apply -f pv-local.yml
+    persistentvolume/local-pv created
+    
+     ~ % kubectl get pv
+    NAME       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+    local-pv   1Gi        RWO            Retain           Available           manual         <unset>                          70s
+    
+     ~ % kubectl apply -f pod-with-pvc.yml
+    pod/pvc-pod created
+    
+     ~ % kubectl apply -f pod-with-pvc.yml
+    pod/pvc-pod configured
+     ~ % kubectl get pv
+    NAME       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+    local-pv   1Gi        RWO            Retain           Available           manual         <unset>                          4m17s
+
+
+  ~ % kubectl apply -f pvc.local.yml
+  
+    ~ % kubectl apply -f pvc-local.yml
+    persistentvolumeclaim/local-pvc created
+    ~ % kubectl get pvc
+    NAME        STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+    local-pvc   Bound    local-pv   1Gi        RWO            manual         <unset>                 8s
+    ~ % kubectl get pv
+    NAME       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM               STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+    local-pv   1Gi        RWO            Retain           Bound    default/local-pvc   manual         <unset>                          6m55s
+    ~ % kubectl exec pvc-pod -- sh -c "echo 'Hello K8s' > /usr/share/nginx/html/index.html"
+     ~ % kubectl exec pvc-pod -- cat /usr/share/nginx/html/index.html
+    Hello K8s
+    ~ % kubectl delete pod pvc-pod
+    pod "pvc-pod" deleted from default namespace
+   
+     ~ % kubectl apply -f pod-with-pvc.yml
+    pod/pvc-pod created
+     ~ % kubectl exe pvc-pod -- cat /usr/share/nginx/html/index.html
+    Hello K8s
+    
+     ~ % kubectl delete -f pod-with-pvc.yml
+    pod "pvc-pod" deleted from default namespace
+    ~ % kubectl delete -f pvc-local.yml
+    persistentvolumeclaim "local-pvc" deleted from default namespace
+    ~ % kubectl delete -f pv-local.yml
+    persistentvolume "local-pv" deleted
