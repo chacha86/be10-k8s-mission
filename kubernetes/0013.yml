@@ -1,0 +1,31 @@
+  % kubectl create secret generic db-secret \
+    --from-literal=username=admin \
+    --from-literal=password=secretpassword123
+    secret/db-secret created
+   
+    % kubectl get secret db-secret -o yaml
+  apiVersion: v1
+  data:
+    password: c2VjcmV0cGFzc3dvcmQxMjM=
+    username: YWRtaW4=
+  kind: Secret
+  metadata:
+    creationTimestamp: "2026-12-30T15:58:08Z"
+    name: db-secret
+    namespace: default
+    resourceVersion: "70295"
+    uid: b1ada0f9-d037-42d6-853b-172ab8b8731e
+  type: Opaque
+     % kubectl get secret db-secret -o jsonpath='{.data.username}' | base64 -d
+    admin%
+    
+   % kubectl apply -f pod-with-secret.yml
+    pod/db-app-pod created
+     % kubectl exec -it db-app-pod -- bash
+    root@db-app-pod:/# echo $DB_USERNAME
+    admin
+    root@db-app-pod:/# echo $DB_PASSWORD
+    secretpassword123
+    root@db-app-pod:/# 
+    root@db-app-pod:/# exit
+    exit
