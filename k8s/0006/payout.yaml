@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payout
+spec:
+  # 3 -> 1
+  # 정산은 한 번만 돌리기
+  replicas: 1
+  selector:
+    matchLabels:
+      # market -> payout
+      # 파드의 라벨과 맞춰 주기
+      app: payout
+  template:
+    metadata:
+      labels:
+        # market -> payout
+        # 마켓 파드와 어떤 요청을 같이 받기 싫다면 따로 구분해주기
+        app: payout
+    spec:
+      containers:
+        - name: payout
+          image: nginx:1.25   # 우리 앱 대신 쓰는 이미지
+          ports:
+            - containerPort: 80
