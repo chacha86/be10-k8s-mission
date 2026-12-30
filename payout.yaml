@@ -4,6 +4,11 @@ metadata:
   name: payout
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: payout
@@ -14,6 +19,6 @@ spec:
     spec:
       containers:
       - name: payout
-        image: nginx:1.25   # 우리 앱 대신 쓰는 이미지
+        image: nginx:1.26  # 우리 앱 대신 쓰는 이미지
         ports:
         - containerPort: 80
