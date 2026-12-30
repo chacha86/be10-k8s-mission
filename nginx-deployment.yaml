@@ -5,7 +5,7 @@ metadata:
   labels:
     app: nginx               # Deployment 자신의 이름표
 spec:
-  replicas: 2                # 이 수를 지켜라
+  replicas: 3                # 이 수를 지켜라
   selector:                  # 이런 라벨이 붙은 Pod가 내 것이다
     matchLabels:
       app: nginx
