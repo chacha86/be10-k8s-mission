@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payout
+spec:
+  replicas: 1              # 정산이 한 번만 돌도록 1개만
+  strategy:
+    type: Recreate         # 업데이트 중에도 2개가 겹쳐 뜨지 않도록
+  selector:
+    matchLabels:
+      app: payout          # 장터 Pod와 구분되도록
+  template:
+    metadata:
+      labels:
+        app: payout        # selector와 똑같이
+    spec:
+      containers:
+        - name: payout
+          image: nginx:1.25   # 우리 앱 대신 쓰는 이미지
+          ports:
+            - containerPort: 80
