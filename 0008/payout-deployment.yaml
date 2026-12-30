@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payout
+  labels:
+    app: payout
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0 # 기존 Pod를 먼저 내리고 새 Pod를 생성해 동시 실행을 피함
+      maxUnavailable: 1 # 업데이트 중 Pod가 일시적으로 0개일 수 있음
+  selector:
+    matchLabels:
+      app: payout
+  template:
+    metadata:
+      labels:
+        app: payout
+    spec:
+      containers:
+        - name: payout
+          image: nginx:1.26
+          ports:
+            - containerPort: 80
