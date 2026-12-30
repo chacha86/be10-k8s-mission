@@ -1,0 +1,175 @@
+   % kubectl set image deployment/nginx-deployment nginx=nginx:1.26
+    deployment.apps/nginx-deployment image updated
+     % kubectl rollout status deployment/nginx-deployment
+    deployment "nginx-deployment" successfully rolled out
+     % kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-66465c6c5d   0         0         0       175m
+    nginx-deployment-7c65467fc9   2         2         2       21m
+     % kubectl rollout history deployment/nginx-deployment
+    deployment.apps/nginx-deployment
+    REVISION  CHANGE-CAUSE
+    1         <none>
+    2         <none>
+    
+     % kubectl set image deployment/nginx-deployment nginx=nginx:1.27
+    deployment.apps/nginx-deployment image updated
+     % kubectl rollout status deployment/nginx-deployment
+    deployment "nginx-deployment" successfully rolled out
+     % kubectl get rs
+    NAME                          DESIRED   CURRENT   READY   AGE
+    nginx-deployment-5d7d8bf8dd   2         2         2       21s
+    nginx-deployment-66465c6c5d   0         0         0       176m
+    nginx-deployment-7c65467fc9   0         0         0       22m
+     % kubectl rollout history deployment/nginx-deployment
+    deployment.apps/nginx-deployment
+    REVISION  CHANGE-CAUSE
+    1         <none>
+    2         <none>
+    3         <none>
+    
+     % kubectl rollout undo deployment/nginx-deployment
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    deployment.apps/nginx-deployment rolled back
+     % kubectl rollout undo deployment/nginx-deployment --to-revision=2
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+  error: unable to find specified revision 2 in history
+     % esource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead
+  zsh: command not found: esource
+     % kubectl rollout undo deployment/nginx-deployment --to-revision=1
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    deployment.apps/nginx-deployment rolled back
+     % kubectl describe deployment nginx-deployment
+  Name:                   nginx-deployment
+  Namespace:              default
+  CreationTimestamp:      Wed, 30 Dec 2026 11:35:56 +0900
+  Labels:                 app=nginx
+  Annotations:            deployment.kubernetes.io/revision: 5
+  Selector:               app=nginx
+  Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+  StrategyType:           RollingUpdate
+  MinReadySeconds:        0
+  RollingUpdateStrategy:  25% max unavailable, 25% max surge
+  Pod Template:
+    Labels:  app=nginx
+    Containers:
+      nginx:
+        Image:      nginx:1.25
+        Port:       80/TCP
+        Host Port:  0/TCP
+        Limits:
+          cpu:     200m
+          memory:  128Mi
+        Requests:
+          cpu:         100m
+          memory:      64Mi
+        Environment:   <none>
+        Mounts:        <none>
+    Volumes:         <none>
+    Node-Selectors:  <none>
+    Tolerations:     <none>
+  Conditions:
+    Type           Status  Reason
+    ----           ------  ------
+    Available      True    MinimumReplicasAvailable
+    Progressing    True    NewReplicaSetAvailable
+  OldReplicaSets:  nginx-deployment-7c65467fc9 (0/0 replicas created), nginx-deployment-5d7d8bf8dd (0/0 replicas created)
+  NewReplicaSet:   nginx-deployment-66465c6c5d (2/2 replicas created)
+  Events:
+    Type     Reason                 Age                 From                   Message
+    ----     ------                 ----                ----                   -------
+    Normal   ScalingReplicaSet      112m                deployment-controller  Scaled up replica set nginx-deployment-66465c6c5d from 3 to 5
+    Normal   ScalingReplicaSet      111m                deployment-controller  Scaled down replica set nginx-deployment-66465c6c5d from 5 to 2
+    Warning  ReplicaSetCreateError  24m                 deployment-controller  Failed to create new replica set "nginx-deployment-7c65467fc9": Unauthorized
+    Normal   ScalingReplicaSet      24m                 deployment-controller  Scaled down replica set nginx-deployment-66465c6c5d from 2 to 1
+    Normal   ScalingReplicaSet      24m                 deployment-controller  Scaled down replica set nginx-deployment-66465c6c5d from 1 to 0
+    Normal   ScalingReplicaSet      2m3s                deployment-controller  Scaled up replica set nginx-deployment-5d7d8bf8dd from 0 to 1
+    Normal   ScalingReplicaSet      117s                deployment-controller  Scaled up replica set nginx-deployment-5d7d8bf8dd from 1 to 2
+    Normal   ScalingReplicaSet      60s (x2 over 24m)   deployment-controller  Scaled up replica set nginx-deployment-7c65467fc9 from 1 to 2
+    Normal   ScalingReplicaSet      60s (x2 over 24m)   deployment-controller  Scaled up replica set nginx-deployment-7c65467fc9 from 0 to 1
+    Normal   ScalingReplicaSet      60s                 deployment-controller  Scaled down replica set nginx-deployment-5d7d8bf8dd from 2 to 1
+    Normal   ScalingReplicaSet      59s                 deployment-controller  Scaled down replica set nginx-deployment-5d7d8bf8dd from 1 to 0
+    Normal   ScalingReplicaSet      11s (x2 over 117s)  deployment-controller  Scaled down replica set nginx-deployment-7c65467fc9 from 2 to 1
+    Normal   ScalingReplicaSet      11s                 deployment-controller  Scaled up replica set nginx-deployment-66465c6c5d from 0 to 1
+    Normal   ScalingReplicaSet      11s                 deployment-controller  (combined from similar events): Scaled up replica set nginx-deployment-66465c6c5d from 1 to 2
+    Normal   ScalingReplicaSet      10s (x2 over 117s)  deployment-controller  Scaled down replica set nginx-deployment-7c65467fc9 from 1 to 0
+     % kubectl set image deployment/nginx-deployment nginx=nginx:9.99
+    deployment.apps/nginx-deployment image updated
+     % kubectl get pods
+    
+    NAME                                READY   STATUS         RESTARTS   AGE
+    nginx-deployment-66465c6c5d-qtwpw   1/1     Running        0          41s
+    nginx-deployment-66465c6c5d-rp7h9   1/1     Running        0          41s
+    nginx-deployment-8cd65744f-rtml5    0/1     ErrImagePull   0          7s
+     % kubectl describe pod nginx-deployment-8cd65744f-rtml5
+  Name:             nginx-deployment-8cd65744f-rtml5
+  Namespace:        default
+  Priority:         0
+  Service Account:  default
+  Node:             docker-desktop/192.168.65.3
+  Start Time:       Wed, 30 Dec 2026 14:34:24 +0900
+  Labels:           app=nginx
+    pod-template-hash=8cd65744f
+  Annotations:      <none>
+  Status:           Pending
+  IP:               10.1.0.42
+  IPs:
+    IP:           10.1.0.42
+  Controlled By:  ReplicaSet/nginx-deployment-8cd65744f
+  Containers:
+    nginx:
+      Container ID:
+      Image:          nginx:9.99
+      Image ID:
+      Port:           80/TCP
+      Host Port:      0/TCP
+      State:          Waiting
+        Reason:       ImagePullBackOff
+      Ready:          False
+      Restart Count:  0
+      Limits:
+        cpu:     200m
+        memory:  128Mi
+      Requests:
+        cpu:        100m
+        memory:     64Mi
+      Environment:  <none>
+      Mounts:
+        /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-87htt (ro)
+  Conditions:
+    Type                        Status
+    PodReadyToStartContainers   True
+    Initialized                 True
+    Ready                       False
+    ContainersReady             False
+    PodScheduled                True
+  Volumes:
+    kube-api-access-87htt:
+      Type:                    Projected (a volume that contains injected data from multiple sources)
+      TokenExpirationSeconds:  3607
+      ConfigMapName:           kube-root-ca.crt
+      Optional:                false
+      DownwardAPI:             true
+  QoS Class:                   Burstable
+  Node-Selectors:              <none>
+  Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+    node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+  Events:
+    Type     Reason     Age                From               Message
+    ----     ------     ----               ----               -------
+    Normal   Scheduled  26s                default-scheduler  Successfully assigned default/nginx-deployment-8cd65744f-rtml5 to docker-desktop
+    Normal   BackOff    25s                kubelet            spec.containers{nginx}: Back-off pulling image "nginx:9.99"
+    Warning  Failed     25s                kubelet            spec.containers{nginx}: Error: ImagePullBackOff
+    Normal   Pulling    13s (x2 over 26s)  kubelet            spec.containers{nginx}: Pulling image "nginx:9.99"
+    Warning  Failed     12s (x2 over 25s)  kubelet            spec.containers{nginx}: Failed to pull image "nginx:9.99": Error response from daemon: failed to resolve reference "docker.io/library/nginx:9.99": docker.io/library/nginx:9.99: not found
+    Warning  Failed     12s (x2 over 25s)  kubelet            spec.containers{nginx}: Error: ErrImagePull
+     % kubectl rollout undo deployment/nginx-deployment
+  Warning: resource deployments/nginx-deployment was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+    deployment.apps/nginx-deployment rolled back
+     % kubectl get pods
+    NAME                                READY   STATUS    RESTARTS   AGE
+    nginx-deployment-66465c6c5d-qtwpw   1/1     Running   0          83s
+    nginx-deployment-66465c6c5d-rp7h9   1/1     Running   0          83s
+
+
+
