@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payout
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payout
+  template:
+    metadata:
+      labels:
+        app: payout
+    spec:
+      containers:
+      - name: payout
+        image: nginx:1.25   # 우리 앱 대신 쓰는 이미지
+        ports:
+        - containerPort: 80
