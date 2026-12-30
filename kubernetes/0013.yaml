@@ -1,0 +1,75 @@
+  $   --from-literal=username=admin \
+    --from-literal=password=secretpassword123
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    $   --from-literal=username=admin \
+    --from-literal=password=secretpassword123
+  bash: --from-literal=username=admin: command not found
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get secret db-secret -o yaml
+  Error from server (NotFound): secrets "db-secret" not found
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl create secret generic db-secret \
+    --from-literal=username=admin \
+    --from-literal=password=secretpassword123
+    secret/db-secret created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get secret db-secret -o yaml
+  apiVersion: v1
+  data:
+    password: c2VjcmV0cGFzc3dvcmQxMjM=
+    username: YWRtaW4=
+  kind: Secret
+  metadata:
+    creationTimestamp: "2026-12-30T07:50:26Z"
+    name: db-secret
+    namespace: default
+    resourceVersion: "72589"
+    uid: f3495f07-ceaa-48a7-a5b3-4cd93258dc10
+  type: Opaque
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ echo -n "admin" | base64
+    # 출력: YWRtaW4=
+    
+    echo -n "secretpass123" | base64
+    YWRtaW4=
+    c2VjcmV0cGFzczEyMw==
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec -it db-app-pod -- bash
+  Error from server (NotFound): pods "db-app-pod" not found
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl apply -f pod-with-secret.yaml
+    pod/db-app-pod created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get pods
+    NAME         READY   STATUS    RESTARTS   AGE
+    db-app-pod   1/1     Running   0          11s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec -it db-app-pod -- bash
+    root@db-app-pod:/# echo $DB_USERNAME
+    admin
+    root@db-app-pod:/# echo $DB_PASSWORD
+    secretpassword123
+    root@db-app-pod:/#

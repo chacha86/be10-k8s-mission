@@ -1,0 +1,93 @@
+  $
+    kubectl apply -f app-configmap.yaml
+    configmap/app-config created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl create configmap app-config \
+    --from-literal=APP_ENV=development \
+    --from-literal=APP_DEBUG=true
+    
+    
+    
+    
+    
+    
+    
+    
+    $ kubectl create configmap app-config \
+    --from-literal=APP_ENV=development \
+    --from-literal=APP_DEBUG=true
+  error: failed to create configmap: configmaps "app-config" already exists
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl create configmap nginx-config \
+    --from-file=app-configmap.yaml
+    configmap/nginx-config created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl create configmap app-configs \
+    --from-file=./
+    configmap/app-configs created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl apply -f pod-with-configmap.yaml
+    pod/app-pod created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec -it app-pod -- bash
+    root@app-pod:/# $ echo $APP_ENV
+    development
+    $ echo $DATABASE_HOST
+    db-service^C
+    root@app-pod:/# $ echo $APP_ENV
+  bash: $: command not found
+    root@app-pod:/# echo $APP_ENV
+    development
+    root@app-pod:/# echo $DATABASE_HOST
+    db-service
+    root@app-pod:/# exit
+    exit
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec app-pod -- env | grep APP
+    APP_DEBUG=true
+    APP_ENV=development
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec app-pod -- printenv APP_ENV
+    development
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get configmap app-config -o yaml
+  apiVersion: v1
+  data:
+    APP_DEBUG: "true"
+    APP_ENV: development
+    DATABASE_HOST: db-service
+    DATABASE_PORT: "5432"
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"APP_DEBUG":"true","APP_ENV":"development","DATABASE_HOST":"db-service","DATABASE_PORT":"5432"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"app-config","namespace":"default"}}
+    creationTimestamp: "2026-12-30T07:25:29Z"
+    name: app-config
+    namespace: default
+    resourceVersion: "69685"
+    uid: 94ba8120-9b97-45eb-8b35-c48a5e95484f
+
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl edit configmap app-config
+    Edit cancelled, no changes made.
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec app-pod -- env | grep APP
+    APP_DEBUG=true
+    APP_ENV=development
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl exec app-pod -- printenv APP_ENV
+    development
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $
