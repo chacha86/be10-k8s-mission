@@ -1,0 +1,23 @@
+  root@app-pod:/# exit
+    exit
+    command terminated with exit code 1
+     % kubectl exec app-pod -- env | grep APP
+    APP_DEBUG=true
+    APP_ENV=development
+     % kubectl get configmap app-config -o yml
+  error: unable to match a printer suitable for the output format "yml", allowed formats are: custom-columns,custom-columns-file,go-template,go-template-file,json,jsonpath,jsonpath-as-json,jsonpath-file,kyaml,name,template,templatefile,wide,yaml
+     % kubectl get configmap app-config -o yaml
+  apiVersion: v1
+  data:
+    APP_DEBUG: "true"
+    APP_ENV: development
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"APP_DEBUG":"true","APP_ENV":"development"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"app-config","namespace":"default"}}
+    creationTimestamp: "2026-12-30T15:36:09Z"
+    name: app-config
+    namespace: default
+    resourceVersion: "67962"
+    uid: 805dd080-b174-4f27-8281-886dadf09e35
