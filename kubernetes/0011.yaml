@@ -1,0 +1,71 @@
+  $ kubectl apply -f nginx-service-lb.yaml
+    service/nginx-lb created
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl get service nginx-lb
+    NAME       TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+    nginx-lb   LoadBalancer   10.99.66.159   localhost     80:32099/TCP   9s
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ ^?
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    ^C
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ curl http://localhost
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>Welcome to nginx!</title>
+    <style>
+  html { color-scheme: light dark; }
+  body { width: 35em; margin: 0 auto;
+  font-family: Tahoma, Verdana, Arial, sans-serif; }
+    </style>
+    </head>
+    <body>
+    <h1>Welcome to nginx!</h1>
+    <p>If you see this page, the nginx web server is successfully installed and
+    working. Further configuration is required.</p>
+    
+    <p>For online documentation and support please refer to
+    <a href="http://nginx.org/">nginx.org</a>.<br/>
+    Commercial support is available at
+    <a href="http://nginx.com/">nginx.com</a>.</p>
+    
+    <p><em>Thank you for using nginx.</em></p>
+    </body>
+    </html>
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $ kubectl describe service nginx-lb
+  Name:                     nginx-lb
+  Namespace:                default
+  Labels:                   <none>
+  Annotations:              <none>
+  Selector:                 app=nginx
+  Type:                     LoadBalancer
+  IP Family Policy:         SingleStack
+  IP Families:              IPv4
+  IP:                       10.99.66.159
+  IPs:                      10.99.66.159
+  LoadBalancer Ingress:     localhost
+  Port:                     <unset>  80/TCP
+  TargetPort:               80/TCP
+  NodePort:                 <unset>  32099/TCP
+  Endpoints:                10.1.0.41:80,10.1.0.43:80,10.1.0.42:80
+  Session Affinity:         None
+  External Traffic Policy:  Cluster
+  Internal Traffic Policy:  Cluster
+  Events:                   <none>
+    
+    test@□̺□□□□□ MINGW64 /d/01_Program/00_study/programers-study/be10-k8s-mission/k8s-exam (main)
+    $
