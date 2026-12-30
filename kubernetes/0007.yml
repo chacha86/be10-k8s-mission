@@ -1,0 +1,27 @@
+ % kubectl scale deployment nginx-deployment --replicas=5
+deployment.apps/nginx-deployment scaled
+ % kubectl get pods -l app=nginx -w
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-66465c6c5d-2ggqc   1/1     Running   0          65m
+nginx-deployment-66465c6c5d-8gt5q   1/1     Running   0          16s
+nginx-deployment-66465c6c5d-nkprb   1/1     Running   0          16s
+nginx-deployment-66465c6c5d-vptzp   1/1     Running   0          65m
+nginx-deployment-66465c6c5d-xgp65   1/1     Running   0          63m
+
+^C%
+
+ % kubectl get deployment nginx-deployment
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   5/5     5            5           66m
+ % kubectl scale deployment nginx-deployment --replicas=2
+deployment.apps/nginx-deployment scaled
+ % kubectl get pods -l app=nginx
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-66465c6c5d-2ggqc   1/1     Running   0          67m
+nginx-deployment-66465c6c5d-vptzp   1/1     Running   0          67m
+ % kubectl delete pod nginx-deployment-66465c6c5d-2ggqc
+pod "nginx-deployment-66465c6c5d-2ggqc" deleted from default namespace
+ % kubectl get pods -l app=nginx
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-66465c6c5d-vptzp   1/1     Running   0          67m
+nginx-deployment-66465c6c5d-xfmsx   1/1     Running   0          31s
