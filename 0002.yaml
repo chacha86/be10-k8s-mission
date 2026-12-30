@@ -1,0 +1,32 @@
+yejinkang@Yejins-MacBook-Pro ~ % kubectl config current-context
+docker-desktop
+yejinkang@Yejins-MacBook-Pro ~ % kubectl get ns
+NAME                 STATUS   AGE
+default              Active   13m
+kube-node-lease      Active   13m
+kube-public          Active   13m
+kube-system          Active   13m
+local-path-storage   Active   13m
+yejinkang@Yejins-MacBook-Pro ~ % kubectl get all -n kube-system
+NAME                                                READY   STATUS    RESTARTS   AGE
+pod/coredns-589f44dc88-7gfrl                        1/1     Running   0          17m
+pod/coredns-589f44dc88-nfcrv                        1/1     Running   0          17m
+pod/etcd-desktop-control-plane                      1/1     Running   0          17m
+pod/kindnet-jnhg4                                   1/1     Running   0          17m
+pod/kube-apiserver-desktop-control-plane            1/1     Running   0          17m
+pod/kube-controller-manager-desktop-control-plane   1/1     Running   0          17m
+pod/kube-proxy-dr224                                1/1     Running   0          17m
+pod/kube-scheduler-desktop-control-plane            1/1     Running   0          17m
+
+NAME               TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
+service/kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   17m
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+daemonset.apps/kindnet      1         1         1       1            1           kubernetes.io/os=linux   17m
+daemonset.apps/kube-proxy   1         1         1       1            1           kubernetes.io/os=linux   17m
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/coredns   2/2     2            2           17m
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/coredns-589f44dc88   2         2         2       17m
