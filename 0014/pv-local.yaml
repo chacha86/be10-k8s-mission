@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: local-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+  - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain  # PVC를 지워도 데이터 유지
+  storageClassName: manual
+  hostPath:                              # 노드의 로컬 경로 (테스트용)
+    path: /data/pv-local
