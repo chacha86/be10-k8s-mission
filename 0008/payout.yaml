@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payout
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # 옛 Pod를 모두 끈 뒤 새 Pod를 띄운다
+  selector:
+    matchLabels:
+      app: payout
+  template:
+    metadata:
+      labels:
+        app: payout
+    spec:
+      containers:
+      - name: payout
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
