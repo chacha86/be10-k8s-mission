@@ -1,0 +1,16 @@
+# 방법 3: 파일로 마운트
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-pod-volume
+spec:
+  containers:
+  - name: app
+    image: nginx:1.25
+    volumeMounts:
+    - name: config-volume
+      mountPath: /etc/config
+  volumes:
+  - name: config-volume
+    configMap:
+      name: app-config

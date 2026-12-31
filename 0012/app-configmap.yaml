@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:                      # 값은 모두 문자열
+  APP_ENV: "development"
+  APP_DEBUG: "true"
+  DATABASE_HOST: "db-service"
+  DATABASE_PORT: "5432"
